@@ -34,7 +34,7 @@ const Captcha = () => {
 
     // if (checked) {
     //   setIsChecked(false);
-    //   startCaptcha();
+    //   startCaptcha()
     if (checked) {
       setIsLoading(true);
       setIsChecked(false);
