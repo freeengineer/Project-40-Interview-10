@@ -27,13 +27,22 @@ const Captcha = () => {
   const [modal, setModal] = useState(false);
   const [number, setNumber] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleCheckboxChange = (e) => {
     const checked = e.target.checked;
 
+    // if (checked) {
+    //   setIsChecked(false);
+    //   startCaptcha();
     if (checked) {
+      setIsLoading(true);
       setIsChecked(false);
-      startCaptcha();
+
+      setTimeout(() => {
+        startCaptcha();
+        setIsLoading(false);
+      }, 1000);
     }
   };
 
@@ -70,16 +79,20 @@ const Captcha = () => {
           yeterlidir{""}
         </p>
       </div>
-      <p className="inf">
-        Bu içeriği görüntülemek için insan olduğunuzu doğrulayın
-      </p>
+      {!isChecked && (
+        <p className="inf">
+          Bu içeriği görüntülemek için insan olduğunuzu doğrulayın
+        </p>
+      )}
       <div className="cap-box">
         <input
           type="checkbox"
           checked={isChecked}
           onChange={handleCheckboxChange}
+          disabled={isLoading}
         />
         <p>Ben Robot Değilim</p>
+        {isLoading && <div className="spinner"></div>}
         <img
           className="logo"
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/RecaptchaLogo.svg/80px-RecaptchaLogo.svg.png"

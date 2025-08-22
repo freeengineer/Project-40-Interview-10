@@ -17,11 +17,8 @@ button {
 }
 
 .logo {
-  margin-left: 45px;
-  margin-right: -30px;
-}
-p {
-  margin-left: 5px;
+  margin-left: 85px;
+  margin-right: -500px;
 }
 
 .info {
@@ -37,16 +34,16 @@ p {
 
 .cap-box {
   margin: 30px auto;
-  border: 1.5px solid #acacac;
+  border: 1.5px solid #3232328f;
   border-radius: 7px;
   background-color: #fcfcfc;
-  padding: 5px 40px;
+  padding: 5px 30px;
   font-size: large;
   display: flex;
   align-items: center;
   gap: 15px;
   box-shadow: 0 0 5px 5px rgba(74, 74, 74, 0.3);
-  max-width: 400px;
+  max-width: 450px;
 }
 
 input[type="checkbox"] {
@@ -117,4 +114,24 @@ input[type="checkbox"] {
   margin-top: 2rem;
   color: rgb(168, 53, 53);
   font-style: oblique;
+}
+
+.spinner {
+  width: 30px;
+  height: 29px;
+  border: 3px solid #e0e0e0;
+  border-top: 3px solid #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
